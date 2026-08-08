@@ -1,6 +1,5 @@
 {% extends "layout.html" %}
 {% block content %}
-
 <!-- HERO SECTION WITH TRANSPARENT ANALOG CLOCK -->
 <div class="hero-section">
     <h1 class="hero-title">TIMELESS ELEGANCE</h1>
@@ -18,7 +17,6 @@
             <div class="clock-center"></div>
         </div>
     </div>
-
     <p class="hero-subtitle">Discover the perfect masterpiece for this exact moment.</p>
 </div>
 
@@ -26,11 +24,13 @@
 <div class="filter-toolbar">
     <div class="filter-row">
         <!-- Search -->
-        <form action="/" method="GET" class="search-form">
+        <form action="/" method="GET" class="search-form" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
             <input type="text" name="search" placeholder="Search brands (e.g. Rolex)" class="search-input" value="{{ request.args.get('search') or '' }}">
             <button type="submit" class="btn btn-outline">Search</button>
+            <!-- NEW: Describe Button -->
+            <button type="button" class="btn btn-outline" onclick="toggleDescribeBox()" style="display: flex; align-items: center; gap: 5px;">✨ Describe</button>
         </form>
-
+        
         <!-- Budget -->
         <form action="/" method="GET" class="budget-form">
             <label>Under Rs <span id="priceValue">{{ max_price }}</span></label>
@@ -39,15 +39,24 @@
         </form>
     </div>
 
+    <!-- NEW: Smart Describe Box (Hidden by default) -->
+    <div id="describeBox" style="display: {% if request.args.get('describe') %}block{% else %}none{% endif %}; margin-bottom: 15px; padding-top: 15px; border-top: 1px dashed #333;">
+        <form action="/" method="GET" style="display: flex; gap: 10px;">
+            <input type="text" name="describe" placeholder="Describe what you're looking for (e.g. leather belt, black dial, sports)..." class="search-input" style="flex-grow: 1; border-color: var(--gold);" value="{{ request.args.get('describe') or '' }}">
+            <button type="submit" class="btn">✨ Smart Find</button>
+        </form>
+    </div>
+
     <div class="category-tabs">
         <a href="/?category=Mens" class="cat-link {% if request.args.get('category') == 'Mens' %}active{% endif %}">Mens</a>
         <a href="/?category=Ladies" class="cat-link {% if request.args.get('category') == 'Ladies' %}active{% endif %}">Ladies</a>
         <a href="/?category=Sunglasses" class="cat-link {% if request.args.get('category') == 'Sunglasses' %}active{% endif %}">Sunglasses</a>
-        <a href="/" class="cat-link">All</a> <!-- Better alternative to Clear All -->
+        <a href="/" class="cat-link">All</a> 
         
         <form action="/" method="GET" class="sort-form">
             {% if request.args.get('category') %}<input type="hidden" name="category" value="{{ request.args.get('category') }}">{% endif %}
             {% if request.args.get('search') %}<input type="hidden" name="search" value="{{ request.args.get('search') }}">{% endif %}
+            {% if request.args.get('describe') %}<input type="hidden" name="describe" value="{{ request.args.get('describe') }}">{% endif %}
             {% if request.args.get('max_price') %}<input type="hidden" name="max_price" value="{{ request.args.get('max_price') }}">{% endif %}
             <select name="sort" onchange="this.form.submit()" class="sort-select">
                 <option value="recent" {% if current_sort == 'recent' or not current_sort %}selected{% endif %}>Recently Added</option>
@@ -83,4 +92,16 @@
     </div>
     {% endfor %}
 </div>
+
+<!-- NEW: Script for toggling describe box -->
+<script>
+    function toggleDescribeBox() {
+        var box = document.getElementById('describeBox');
+        if (box.style.display === 'none' || box.style.display === '') {
+            box.style.display = 'block';
+        } else {
+            box.style.display = 'none';
+        }
+    }
+</script>
 {% endblock %}

@@ -1,27 +1,6 @@
 from flask import Blueprint, render_template, request
 from models import Product
-
-shop_bp = Blueprint('shop', __name__)
-
-@shop_bp.route('/')
-def index(): # 'home' ko 'index' kar diya gaya hai
-    category_filter = request.args.get('category')
-    search_query = request.args.get('search')
-    max_price = request.args.get('max_price', type=int)
-    sort_by = request.args.get('sort') # Dropdown se sort value lene ke liye
-
-    products = Product.query
-
-    # 1. Filters apply karna
-    if category_filter:
-        products = products.filter_by(category=category_filter)
-    if search_query:
-        products = products.filter(Product.brand.ilike(f'%{search_query}%'))
-    if max_price:
-        products = products.filter(Product.price <= max_price)
-
-    # 2. Sorting aur Default Order Logicfrom flask import Blueprint, render_template, request
-from models import Product
+from sqlalchemy import or_
 
 shop_bp = Blueprint('shop', __name__)
 
@@ -29,25 +8,42 @@ shop_bp = Blueprint('shop', __name__)
 def index(): 
     category_filter = request.args.get('category')
     search_query = request.args.get('search')
+    describe_query = request.args.get('describe')
     max_price = request.args.get('max_price', type=int)
     sort_by = request.args.get('sort') 
-
+    
     products = Product.query
-
+    
+    # 1. Category Filter
     if category_filter:
         products = products.filter_by(category=category_filter)
+        
+    # 2. Basic Brand Search
     if search_query:
         products = products.filter(Product.brand.ilike(f'%{search_query}%'))
+        
+    # 3. SMART SEARCH (Describe feature)
+    if describe_query:
+        search_term = f'%{describe_query}%'
+        # Yeh Name, Brand aur Category teeno mein search karega
+        products = products.filter(or_(
+            Product.name.ilike(search_term),
+            Product.brand.ilike(search_term),
+            Product.category.ilike(search_term)
+        ))
+        
+    # 4. Budget Filter
     if max_price:
         products = products.filter(Product.price <= max_price)
-
+        
+    # 5. Sorting Logic
     if sort_by == 'low_to_high':
         products = products.order_by(Product.price.asc())
     elif sort_by == 'high_to_low':
         products = products.order_by(Product.price.desc())
     else:
         products = products.order_by(Product.id.desc())
-
+        
     trending_products = products.all()
     return render_template('index.html', products=trending_products, max_price=max_price or 5000, current_sort=sort_by)
 
