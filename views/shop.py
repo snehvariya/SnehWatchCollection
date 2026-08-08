@@ -59,3 +59,8 @@ def product_detail(id):
     wa_msg = f"Hi Sneh, I want this {item_type} ({product.brand} {product.name}). Price: Rs {product.price}. Photo: {img_url}"
     
     return render_template('product_detail.html', product=product, wa_number=wa_number, wa_msg=wa_msg)
+
+# NEW: About Us Route
+@shop_bp.route('/about')
+def about():
+    return render_template('about.html')

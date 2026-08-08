@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card" style="max-width: 800px; margin: 50px auto; padding: 40px; text-align: center; background: var(--surface-dark); border: 1px solid #333; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+    
+    <h1 style="color: var(--gold); font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 10px;">Sneh's Collection</h1>
+    <p style="color: var(--text-muted); font-size: 1.1rem; font-style: italic; margin-bottom: 30px;">"Discover the perfect masterpiece for this exact moment."</p>
+    
+    <div style="border-top: 1px solid #333; border-bottom: 1px solid #333; padding: 30px 0; margin-bottom: 30px; text-align: left;">
+        <h3 style="color: var(--gold); margin-bottom: 15px; font-family: 'Playfair Display', serif;">About the Collection</h3>
+        <p style="color: var(--text-main); line-height: 1.8; font-size: 15px;">
+            Welcome to Sneh's Collection. Founded by <strong>Variya Sneh</strong>, our premium boutique is dedicated to curating a highly exclusive selection of timeless watches and luxury sunglasses. We believe that an accessory is more than just a tool to measure time or block the sun; it is a profound statement of elegance, personality, and precision. Every piece in our collection is handpicked to deliver unmatched quality and style.
+        </p>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; text-align: left;">
+        <!-- Contact Details -->
+        <div style="background: #111; padding: 20px; border-radius: 8px; border: 1px solid #222;">
+            <h4 style="color: var(--gold); margin-top: 0; margin-bottom: 15px;">Contact Information</h4>
+            <p style="margin: 8px 0; font-size: 14px;"><strong>👤 Name:</strong> Variya Sneh</p>
+            <p style="margin: 8px 0; font-size: 14px;"><strong>📞 Phone:</strong> +91 8320124739</p>
+            <p style="margin: 8px 0; font-size: 14px;"><strong>📍 Location:</strong> Surat, Gujarat, India</p>
+        </div>
+        
+        <!-- Social Links -->
+        <div style="background: #111; padding: 20px; border-radius: 8px; border: 1px solid #222;">
+            <h4 style="color: var(--gold); margin-top: 0; margin-bottom: 15px;">Connect With Us</h4>
+            <a href="https://wa.me/918320124739" target="_blank" style="display: block; color: var(--wa-green); text-decoration: none; margin-bottom: 10px; font-weight: bold;">🟢 Chat on WhatsApp</a>
+            <a href="#" style="display: block; color: #E1306C; text-decoration: none; margin-bottom: 10px; font-weight: bold;">📸 Follow on Instagram</a>
+            <a href="#" style="display: block; color: #1877F2; text-decoration: none; font-weight: bold;">📘 Follow on Facebook</a>
+        </div>
+    </div>
+    
+    <div style="margin-top: 40px;">
+        <a href="/" class="btn" style="padding: 12px 30px; font-size: 16px;">Explore Collection</a>
+    </div>
+
+</div>
+{% endblock %}

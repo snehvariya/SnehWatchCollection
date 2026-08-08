@@ -20,9 +20,10 @@
             {% else %}
             <a href="/auth/login" class="highlight-link">Login / Register</a>
             {% endif %}
+            <!-- NEW: About Us Link -->
+            <a href="/about" style="color: var(--gold); border-bottom: 1px solid var(--gold); padding-bottom: 2px;">About Us</a>
         </nav>
     </header>
-
     <div class="flash-messages">
         {% with messages = get_flashed_messages() %}
         {% if messages %}
@@ -32,11 +33,9 @@
         {% endif %}
         {% endwith %}
     </div>
-
     <div class="container">
         {% block content %}{% endblock %}
     </div>
-
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>
