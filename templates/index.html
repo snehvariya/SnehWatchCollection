@@ -27,7 +27,8 @@
         <form action="/" method="GET" class="search-form" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
             <input type="text" name="search" placeholder="Search brands (e.g. Rolex)" class="search-input" value="{{ request.args.get('search') or '' }}">
             <button type="submit" class="btn btn-outline">Search</button>
-            <!-- NEW: Describe Button -->
+            
+            <!-- SMART DESCRIBE BUTTON -->
             <button type="button" class="btn btn-outline" onclick="toggleDescribeBox()" style="display: flex; align-items: center; gap: 5px;">✨ Describe</button>
         </form>
         
@@ -39,8 +40,12 @@
         </form>
     </div>
 
-    <!-- NEW: Smart Describe Box (Hidden by default) -->
-    <div id="describeBox" style="display: {% if request.args.get('describe') %}block{% else %}none{% endif %}; margin-bottom: 15px; padding-top: 15px; border-top: 1px dashed #333;">
+    <!-- SMART DESCRIBE HIDDEN BOX (100% VS CODE FRIENDLY) -->
+    {% if request.args.get('describe') %}
+    <div id="describeBox" style="display: block; margin-bottom: 15px; padding-top: 15px; border-top: 1px dashed #333;">
+    {% else %}
+    <div id="describeBox" style="display: none; margin-bottom: 15px; padding-top: 15px; border-top: 1px dashed #333;">
+    {% endif %}
         <form action="/" method="GET" style="display: flex; gap: 10px;">
             <input type="text" name="describe" placeholder="Describe what you're looking for (e.g. leather belt, black dial, sports)..." class="search-input" style="flex-grow: 1; border-color: var(--gold);" value="{{ request.args.get('describe') or '' }}">
             <button type="submit" class="btn">✨ Smart Find</button>
@@ -93,7 +98,7 @@
     {% endfor %}
 </div>
 
-<!-- NEW: Script for toggling describe box -->
+<!-- SCRIPT FOR TOGGLING DESCRIBE BOX -->
 <script>
     function toggleDescribeBox() {
         var box = document.getElementById('describeBox');
