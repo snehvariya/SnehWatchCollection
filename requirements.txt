@@ -1,7 +1,0 @@
-Flask
-Flask-SQLAlchemy
-Flask-Caching
-redis
-psycopg2-binary
-pillow
-gunicorn

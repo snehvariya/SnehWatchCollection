@@ -1,18 +1,17 @@
 from flask import Blueprint, render_template, request
-from models import Product, cache
+from models import Product
 
 shop_bp = Blueprint('shop', __name__)
 
 @shop_bp.route('/')
-@cache.cached(timeout=60, query_string=True) # Yeh line website ko 10x fast banati hai
-def index(): 
+def index(): # 'home' ko 'index' kar diya gaya hai
     category_filter = request.args.get('category')
     search_query = request.args.get('search')
     max_price = request.args.get('max_price', type=int)
-    sort_by = request.args.get('sort') 
-    
+    sort_by = request.args.get('sort') # Dropdown se sort value lene ke liye
+
     products = Product.query
-    
+
     # 1. Filters apply karna
     if category_filter:
         products = products.filter_by(category=category_filter)
@@ -20,20 +19,39 @@ def index():
         products = products.filter(Product.brand.ilike(f'%{search_query}%'))
     if max_price:
         products = products.filter(Product.price <= max_price)
-        
-    # 2. Sorting Logic
+
+    # 2. Sorting aur Default Order Logicfrom flask import Blueprint, render_template, request
+from models import Product
+
+shop_bp = Blueprint('shop', __name__)
+
+@shop_bp.route('/')
+def index(): 
+    category_filter = request.args.get('category')
+    search_query = request.args.get('search')
+    max_price = request.args.get('max_price', type=int)
+    sort_by = request.args.get('sort') 
+
+    products = Product.query
+
+    if category_filter:
+        products = products.filter_by(category=category_filter)
+    if search_query:
+        products = products.filter(Product.brand.ilike(f'%{search_query}%'))
+    if max_price:
+        products = products.filter(Product.price <= max_price)
+
     if sort_by == 'low_to_high':
         products = products.order_by(Product.price.asc())
     elif sort_by == 'high_to_low':
         products = products.order_by(Product.price.desc())
     else:
         products = products.order_by(Product.id.desc())
-        
+
     trending_products = products.all()
     return render_template('index.html', products=trending_products, max_price=max_price or 5000, current_sort=sort_by)
 
 @shop_bp.route('/product/<int:id>')
-@cache.cached(timeout=120) # Product Details ko 2 minute ke liye RAM mein save karega
 def product_detail(id):
     product = Product.query.get_or_404(id)
     wa_number = "918320124739"

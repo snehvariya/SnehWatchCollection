@@ -409,3 +409,4 @@ nav a:hover { color: var(--gold); }
 .edit-btn:hover { background: var(--wa-green); color: #fff; }
 .delete-btn { background: rgba(255, 68, 68, 0.1); color: var(--danger); border: 1px solid var(--danger); }
 .delete-btn:hover { background: var(--danger); color: #fff; }
+

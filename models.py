@@ -1,8 +1,6 @@
 from flask_sqlalchemy import SQLAlchemy
-from flask_caching import Cache
 
 db = SQLAlchemy()
-cache = Cache() # Naya Cache Memory Object
 
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)

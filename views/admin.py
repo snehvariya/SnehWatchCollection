@@ -36,6 +36,44 @@ def process_and_save_file(file_obj, upload_folder, filename):
 def dashboard():
     if not session.get('admin_logged_in'):
         return redirect(url_for('auth.login'))
+from flask import Blueprint, render_template, request, redirect, url_for, session, current_app
+from werkzeug.utils import secure_filename
+from models import db, Product
+import os
+from PIL import Image  # Ensure Pillow is installed: pip install Pillow
+
+admin_bp = Blueprint('admin', __name__)
+
+# --- SMART COMPRESSION FUNCTION ---
+def process_and_save_file(file_obj, upload_folder, filename):
+    ext = filename.rsplit('.', 1)[1].lower() if '.' in filename else ''
+    filepath = os.path.join(upload_folder, filename)
+    
+    # Video files ko bina change kiye save karo
+    if ext in ['mp4', 'mov', 'webm']:
+        file_obj.save(filepath)
+    else:
+        # Images ke liye compression logic
+        try:
+            img = Image.open(file_obj)
+            # JPG conversion
+            if img.mode in ("RGBA", "P"):
+                img = img.convert("RGB")
+            
+            # Resize: Image ko 700x700px tak scale down karo
+            img.thumbnail((700, 700))
+            
+            # Save: Quality 50 aur optimize=True se size 50-60KB ke beech aayega
+            img.save(filepath, "JPEG", optimize=True, quality=50)
+        except Exception:
+            # Agar koi error aaye toh normal save karo
+            file_obj.save(filepath)
+# ----------------------------------
+
+@admin_bp.route('/dashboard', methods=['GET', 'POST'])
+def dashboard():
+    if not session.get('admin_logged_in'):
+        return redirect(url_for('auth.login'))
 
     if request.method == 'POST':
         name = request.form.get('name')
