@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sneh's Premium Collection</title>
+    <!-- Google Fonts for Luxury Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <header>
+        <div class="logo">SNEH'S COLLECTION</div>
+        <nav>
+            <a href="/">Home</a>
+            {% if session.get('admin_logged_in') %}
+            <a href="/admin/dashboard" class="highlight-link">Dashboard</a>
+            <a href="/auth/logout">Logout</a>
+            {% elif session.get('user_id') %}
+            <a href="/auth/logout">Logout ({{ session.get('contact_id') }})</a>
+            {% else %}
+            <a href="/auth/login" class="highlight-link">Login / Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+            <p>{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+    </div>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="admin-header">
+    <h2 style="color: var(--gold); margin: 0; font-family: 'Playfair Display', serif;">Admin Control Panel</h2>
+    <p style="color: var(--text-muted); margin-top: 5px;">Manage your premium collection</p>
+</div>
+
+<!-- PROFESSIONAL ADD PRODUCT FORM -->
+<div class="admin-card">
+    <h3 style="color: var(--gold); margin-top: 0; border-bottom: 1px solid #333; padding-bottom: 10px;">➕ Add New Product</h3>
+    
+    <form action="/admin/dashboard" method="POST" enctype="multipart/form-data" class="admin-form">
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Brand Name</label>
+                <input type="text" name="brand" placeholder="e.g. Rolex, Casio" required class="admin-input">
+            </div>
+            <div class="form-group">
+                <label>Model Name</label>
+                <input type="text" name="name" placeholder="e.g. Submariner" required class="admin-input">
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <select name="category" class="admin-input">
+                    <option value="Mens">Mens Watch</option>
+                    <option value="Ladies">Ladies Watch</option>
+                    <option value="Sunglasses">Sunglasses</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Price (Rs)</label>
+                <input type="number" name="price" placeholder="e.g. 2500" required class="admin-input">
+            </div>
+        </div>
+        
+        <div class="file-upload-section">
+            <div class="upload-box">
+                <label style="color: var(--gold); font-weight: bold;">Main Photo (Front View):</label>
+                <input type="file" name="main_image" id="main_image_input" accept="image/*" required class="file-input">
+                <div id="main_preview" class="preview-container"></div>
+            </div>
+            
+            <div class="upload-box">
+                <label style="color: var(--gold); font-weight: bold;">Gallery Photos/Videos (Optional):</label>
+                <input type="file" name="gallery_images" id="gallery_images_input" multiple accept="image/*,video/*" class="file-input">
+                <small style="color: #888;">Hold 'Ctrl' to select multiple media files.</small>
+                <div id="gallery_preview" class="preview-container flex-wrap"></div>
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-full admin-submit-btn">Upload Product</button>
+    </form>
+</div>
+
+<!-- PROFESSIONAL PRODUCT TABLE -->
+<div class="admin-card">
+    <h3 style="color: var(--gold); margin-top: 0; border-bottom: 1px solid #333; padding-bottom: 10px;">📦 Inventory Management</h3>
+    
+    <div class="table-responsive">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Brand</th>
+                    <th>Model Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td><img src="{{ url_for('static', filename='uploads/' + product.main_image) }}" class="table-img"></td>
+                    <td style="font-weight: bold; color: var(--text-main);">{{ product.brand }}</td>
+                    <td>{{ product.name }}</td>
+                    <td><span class="category-badge">{{ product.category }}</span></td>
+                    <td style="color: var(--wa-green); font-weight: bold;">Rs {{ product.price }}</td>
+                    <td>
+                        <a href="/admin/edit/{{ product.id }}" class="action-btn edit-btn">Edit</a>
+                        <a href="/admin/delete/{{ product.id }}" class="action-btn delete-btn" onclick="return confirm('Are you sure you want to delete this product?');">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // Preview Scripts (Same as before but perfectly aligned)
+    document.getElementById('main_image_input').addEventListener('change', function(event) {
+        var previewContainer = document.getElementById('main_preview');
+        previewContainer.innerHTML = ''; 
+        var file = event.target.files[0];
+        if (file) {
+            var img = document.createElement('img');
+            img.src = URL.createObjectURL(file);
+            img.className = 'preview-img';
+            previewContainer.appendChild(img);
+        }
+    });
+
+    document.getElementById('gallery_images_input').addEventListener('change', function(event) {
+        var previewContainer = document.getElementById('gallery_preview');
+        previewContainer.innerHTML = ''; 
+        var files = event.target.files;
+        for (var i = 0; i < files.length; i++) {
+            var file = files[i];
+            var fileURL = URL.createObjectURL(file);
+            if (file.type.startsWith('image/')) {
+                var img = document.createElement('img');
+                img.src = fileURL;
+                img.className = 'preview-img';
+                previewContainer.appendChild(img);
+            } else if (file.type.startsWith('video/')) {
+                var video = document.createElement('video');
+                video.src = fileURL;
+                video.className = 'preview-img';
+                previewContainer.appendChild(video);
+            }
+        }
+    });
+</script>
+{% endblock %}

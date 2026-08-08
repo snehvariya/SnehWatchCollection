@@ -1,0 +1,86 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<!-- HERO SECTION WITH TRANSPARENT ANALOG CLOCK -->
+<div class="hero-section">
+    <h1 class="hero-title">TIMELESS ELEGANCE</h1>
+    
+    <!-- Round Transparent Wall Clock -->
+    <div class="analog-clock">
+        <div class="clock-mark mark-12"></div>
+        <div class="clock-mark mark-3"></div>
+        <div class="clock-mark mark-6"></div>
+        <div class="clock-mark mark-9"></div>
+        <div class="clock-face">
+            <div class="hand hour-hand" id="hourHand"></div>
+            <div class="hand min-hand" id="minHand"></div>
+            <div class="hand second-hand" id="secHand"></div>
+            <div class="clock-center"></div>
+        </div>
+    </div>
+
+    <p class="hero-subtitle">Discover the perfect masterpiece for this exact moment.</p>
+</div>
+
+<!-- MODERN FILTER TOOLBAR -->
+<div class="filter-toolbar">
+    <div class="filter-row">
+        <!-- Search -->
+        <form action="/" method="GET" class="search-form">
+            <input type="text" name="search" placeholder="Search brands (e.g. Rolex)" class="search-input" value="{{ request.args.get('search') or '' }}">
+            <button type="submit" class="btn btn-outline">Search</button>
+        </form>
+
+        <!-- Budget -->
+        <form action="/" method="GET" class="budget-form">
+            <label>Under Rs <span id="priceValue">{{ max_price }}</span></label>
+            <input type="range" name="max_price" min="1000" max="10000" step="500" value="{{ max_price }}" oninput="document.getElementById('priceValue').innerText = this.value">
+            <button type="submit" class="btn btn-outline">Apply</button>
+        </form>
+    </div>
+
+    <div class="category-tabs">
+        <a href="/?category=Mens" class="cat-link {% if request.args.get('category') == 'Mens' %}active{% endif %}">Mens</a>
+        <a href="/?category=Ladies" class="cat-link {% if request.args.get('category') == 'Ladies' %}active{% endif %}">Ladies</a>
+        <a href="/?category=Sunglasses" class="cat-link {% if request.args.get('category') == 'Sunglasses' %}active{% endif %}">Sunglasses</a>
+        <a href="/" class="cat-link">All</a> <!-- Better alternative to Clear All -->
+        
+        <form action="/" method="GET" class="sort-form">
+            {% if request.args.get('category') %}<input type="hidden" name="category" value="{{ request.args.get('category') }}">{% endif %}
+            {% if request.args.get('search') %}<input type="hidden" name="search" value="{{ request.args.get('search') }}">{% endif %}
+            {% if request.args.get('max_price') %}<input type="hidden" name="max_price" value="{{ request.args.get('max_price') }}">{% endif %}
+            <select name="sort" onchange="this.form.submit()" class="sort-select">
+                <option value="recent" {% if current_sort == 'recent' or not current_sort %}selected{% endif %}>Recently Added</option>
+                <option value="low_to_high" {% if current_sort == 'low_to_high' %}selected{% endif %}>Price: Low to High</option>
+                <option value="high_to_low" {% if current_sort == 'high_to_low' %}selected{% endif %}>Price: High to Low</option>
+            </select>
+        </form>
+    </div>
+</div>
+
+<!-- PRODUCT GRID -->
+<div class="product-grid">
+    {% for product in products %}
+    <div class="card product-card">
+        {% if product.stock_badge %}
+        <span class="stock-badge">{{ product.stock_badge }}</span>
+        {% endif %}
+        <div class="img-container">
+            <img src="{{ url_for('static', filename='uploads/' + product.main_image) }}" class="main-img" loading="lazy">
+            {% if product.gallery_images %}
+                {% set first_hover = product.gallery_images.split(',')[0] %}
+                <img src="{{ url_for('static', filename='uploads/' + first_hover) }}" class="hover-img" loading="lazy">
+            {% else %}
+                <img src="{{ url_for('static', filename='uploads/' + product.main_image) }}" class="hover-img" loading="lazy">
+            {% endif %}
+        </div>
+        <div class="card-details">
+            <h4 class="product-brand">{{ product.brand }}</h4>
+            <h3 class="product-name">{{ product.name }}</h3>
+            <p class="product-price">Rs {{ product.price }}</p>
+            <a href="/product/{{ product.id }}" class="btn btn-full">View Details</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

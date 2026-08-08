@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block content %}
+<div style="max-width: 400px; margin: 50px auto; background-color: var(--card); padding: 30px; border-radius: 8px; border: 1px solid var(--gold);">
+    <h2 style="color: var(--gold); text-align: center;">Login</h2>
+
+    <form action="/auth/login" method="POST">
+        <label>Mobile Number / Email ID:</label><br>
+        <input type="text" name="contact_id" required style="width: 100%; padding: 10px; margin: 10px 0; background: #333; color: white; border: 1px solid #555; box-sizing: border-box;"><br>
+
+        <label>Password:</label><br>
+        <input type="password" name="password" required style="width: 100%; padding: 10px; margin: 10px 0; background: #333; color: white; border: 1px solid #555; box-sizing: border-box;"><br>
+
+        <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Login</button>
+    </form>
+    <p style="text-align: center; margin-top: 15px;">Don't have an account? <a href="/auth/register" style="color: var(--gold);">Register here</a></p>
+</div>
+{% endblock %}
