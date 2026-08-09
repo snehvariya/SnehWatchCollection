@@ -472,7 +472,6 @@ nav a:hover { color: var(--gold); }
     50% { transform: scale(1.15) translate(-2%, 2%); }
     100% { transform: scale(1.25) translate(2%, -2%); }
 }
-
 /* =========================================
    PREMIUM ADMIN GALLERY GRID (NEW LAYOUT)
    ========================================= */
@@ -482,7 +481,6 @@ nav a:hover { color: var(--gold); }
     gap: 20px;
     padding: 10px 0;
 }
-
 .admin-product-card {
     background: #111;
     border: 1px solid #333;
@@ -491,27 +489,23 @@ nav a:hover { color: var(--gold); }
     position: relative;
     transition: all 0.3s ease;
 }
-
 .admin-product-card:hover {
     border-color: var(--gold);
     transform: translateY(-5px);
     box-shadow: 0 10px 20px rgba(0,0,0,0.5);
 }
-
 .admin-card-img-container {
     width: 100%;
     height: 200px;
     background: #000;
     position: relative;
 }
-
 .admin-card-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: opacity 0.3s ease;
 }
-
 /* The Hover Overlay for Actions */
 .admin-card-overlay {
     position: absolute;
@@ -529,16 +523,13 @@ nav a:hover { color: var(--gold); }
     transition: opacity 0.3s ease;
     backdrop-filter: blur(3px);
 }
-
 .admin-product-card:hover .admin-card-overlay {
     opacity: 1;
 }
-
 .admin-card-info {
     padding: 15px;
     text-align: center;
 }
-
 .admin-card-brand {
     color: var(--gold);
     font-size: 11px;
@@ -546,7 +537,6 @@ nav a:hover { color: var(--gold); }
     letter-spacing: 1px;
     margin: 0 0 5px 0;
 }
-
 .admin-card-name {
     color: #fff;
     font-family: 'Playfair Display', serif;
@@ -556,14 +546,12 @@ nav a:hover { color: var(--gold); }
     overflow: hidden;
     text-overflow: ellipsis;
 }
-
 .admin-card-price {
     color: var(--wa-green);
     font-weight: bold;
     font-size: 14px;
     margin: 0;
 }
-
 /* Action Buttons Inside Overlay */
 .admin-action-btn {
     padding: 8px 20px;
@@ -577,25 +565,313 @@ nav a:hover { color: var(--gold); }
     text-align: center;
     transition: 0.2s;
 }
-
 .admin-edit-btn {
     background: rgba(229, 228, 226, 0.1);
     color: var(--gold);
     border: 1px solid var(--gold);
 }
-
 .admin-edit-btn:hover {
     background: var(--gold);
     color: var(--bg-dark);
 }
-
 .admin-delete-btn {
     background: rgba(255, 68, 68, 0.1);
     color: var(--danger);
     border: 1px solid var(--danger);
 }
-
 .admin-delete-btn:hover {
     background: var(--danger);
     color: #fff;
+}
+/* =========================================
+   PRO PRODUCT DETAIL PAGE (CENTERED & STACKED - 80% HEIGHT)
+   ========================================= */
+.pro-detail-container {
+    padding: 20px 0;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.pro-detail-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--surface-dark);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    margin-bottom: 50px;
+    max-width: 600px; 
+    margin-left: auto;
+    margin-right: auto;
+}
+/* MEDIA SLIDER (SWIPE ENABLED) */
+.pro-media-column {
+    width: 100%;
+}
+.slider-wrapper {
+    position: relative;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid #444;
+}
+.slider-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+/* Hide scrollbar for clean look */
+.slider-track::-webkit-scrollbar { display: none; }
+.slider-track { -ms-overflow-style: none; scrollbar-width: none; }
+.slide-item {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 320px; /* EXACTLY 80% OF PREVIOUS 400PX HEIGHT */
+    scroll-snap-align: start;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0a0a0a;
+}
+.slide-item img, .slide-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; 
+}
+/* Arrow Buttons */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 10;
+    transition: 0.3s;
+}
+.slider-btn:hover { background: var(--gold); color: #000; }
+.prev-btn { left: 10px; }
+.next-btn { right: 10px; }
+/* Thumbnails */
+.thumbnail-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+    justify-content: center;
+    /* SCROLLBAR HIDE KARNE KA JADOO */
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+/* Chrome, Safari aur Opera ke liye scrollbar hide */
+.thumbnail-row::-webkit-scrollbar { 
+    display: none; 
+}
+
+.thumb-img, .video-thumb {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    opacity: 0.6;
+    transition: 0.3s;
+    flex-shrink: 0;
+}
+.video-thumb {
+    position: relative;
+    background: #000;
+    overflow: hidden;
+}
+.video-thumb video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+.play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 3px 7px;
+    border-radius: 50%;
+    font-size: 10px;
+}
+.thumb-img:hover, .video-thumb:hover { opacity: 1; }
+.active-thumb { border-color: var(--gold); opacity: 1; }
+/* PRODUCT INFO COLUMN */
+.pro-info-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    margin-top: 30px;
+}
+.detail-brand {
+    color: var(--gold);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin: 0 0 10px 0;
+}
+.detail-name {
+    font-size: 2.2rem;
+    margin: 0 0 15px 0;
+    color: #fff;
+}
+.detail-badge {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+.detail-divider {
+    height: 1px;
+    background: #333;
+    margin: 20px 0;
+    width: 100%;
+}
+.detail-price {
+    font-size: 2.5rem;
+    color: var(--wa-green);
+    margin: 0 0 5px 0;
+}
+.detail-tax-info {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+.order-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    border-radius: 8px;
+    text-transform: uppercase;
+    font-weight: bold;
+    width: 100%;
+    max-width: 400px;
+}
+.pro-features {
+    margin-top: 30px;
+    background: #111;
+    padding: 15px 20px;
+    border-radius: 8px;
+    border: 1px solid #222;
+    width: 100%;
+    max-width: 400px;
+    text-align: left;
+}
+.pro-features p {
+    margin: 8px 0;
+    font-size: 14px;
+    color: #ccc;
+}
+/* MOBILE RESPONSIVE FIX */
+@media (max-width: 768px) {
+    .pro-detail-row {
+        padding: 15px;
+        margin-bottom: 30px;
+    }
+    .slide-item {
+        height: 280px; /* EXACTLY 80% OF PREVIOUS 350PX HEIGHT */
+    }
+    .detail-name { font-size: 1.8rem; }
+    .detail-price { font-size: 2rem; }
+}
+/* =========================================
+   RELATED PRODUCTS - LIST VIEW (FULL WIDTH & LARGER)
+   ========================================= */
+.related-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Boxes ke beech ka gap thoda badhaya */
+    width: 100%; /* Upar wale product section ki lenth ke barabar kiya */
+    margin: 0 auto; 
+}
+.related-list-item {
+    display: flex;
+    align-items: center;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 12px; /* Thoda aur smooth round border */
+    padding: 20px 30px; /* Height aur length badhane ke liye padding badhayi */
+    transition: 0.3s;
+    text-decoration: none;
+}
+.related-list-item:hover {
+    border-color: var(--gold);
+    transform: translateX(5px);
+    background: #1a1a1a;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6); /* Hover shadow strong kiya */
+}
+.related-list-img {
+    width: 120px; /* Image ka size 90px se 120px kar diya */
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-right: 30px;
+    border: 1px solid #444;
+}
+.related-list-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.related-list-brand {
+    color: var(--gold);
+    font-size: 14px; /* Brand name highlight karne ke liye bada kiya */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+.related-list-name {
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; /* Name aur zyada bada aur bold kiya */
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 400px; /* Badi screen ke liye text space badhaya */
+}
+.related-list-price {
+    color: var(--wa-green);
+    font-weight: bold;
+    font-size: 26px; /* Price ko name ke barabar bada kiya */
+    margin-right: 30px;
+    white-space: nowrap;
+}
+.related-list-arrow {
+    color: var(--gold);
+    font-size: 28px; /* Arrow bhi bada kiya */
+}
+/* MOBILE RESPONSIVE LIST */
+@media (max-width: 768px) {
+    .related-list-item { padding: 15px; }
+    .related-list-img { width: 80px; height: 80px; margin-right: 15px; }
+    .related-list-brand { font-size: 11px; }
+    .related-list-name { font-size: 18px; max-width: 150px; }
+    .related-list-price { font-size: 18px; margin-right: 15px; }
+    .related-list-arrow { font-size: 20px; }
 }

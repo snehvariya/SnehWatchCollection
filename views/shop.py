@@ -62,7 +62,13 @@ def product_detail(id):
     item_type = "sunglass" if product.category == 'Sunglasses' else "watch"
     wa_msg = f"Hi Sneh, I want this {item_type} ({product.brand} {product.name}). Price: Rs {product.price}. Photo: {img_url}"
     
-    return render_template('product_detail.html', product=product, wa_number=wa_number, wa_msg=wa_msg)
+    # NEW: Fetch Related Products (Same category, excluding current product)
+    related_products = Product.query.filter(
+        Product.category == product.category,
+        Product.id != product.id
+    ).order_by(func.random()).limit(5).all()
+    
+    return render_template('product_detail.html', product=product, wa_number=wa_number, wa_msg=wa_msg, related_products=related_products)
 
 # NEW: About Us Route
 @shop_bp.route('/about')

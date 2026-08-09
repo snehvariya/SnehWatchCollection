@@ -1,63 +1,150 @@
 {% extends "layout.html" %}
 {% block content %}
-<div class="card" style="max-width: 600px; margin: auto;">
-    <div style="width: 100%; height: 400px; overflow: hidden; border-radius: 5px; margin-bottom: 15px; background: #000;">
-        <img src="{{ url_for('static', filename='uploads/' + product.main_image) }}" id="mainDisplayImage" style="width: 100%; height: 100%; object-fit: cover; transition: 0.3s; display: block;">
-        <video id="mainDisplayVideo" controls style="width: 100%; height: 100%; object-fit: cover; display: none;"></video>
-    </div>
-    {% if product.gallery_images %}
-    <div style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; justify-content: center;">
-        <img src="{{ url_for('static', filename='uploads/' + product.main_image) }}"
-             data-src="{{ url_for('static', filename='uploads/' + product.main_image) }}"
-             style="width: 70px; height: 70px; object-fit: cover; border: 2px solid var(--gold); border-radius: 5px; cursor: pointer;"
-             onclick="changeMainMedia(this.getAttribute('data-src'), false)">
+<div class="pro-detail-container">
+    <!-- TWO COLUMN LAYOUT -->
+    <div class="pro-detail-row">
         
-        {% set gallery_list = product.gallery_images.split(',') %}
-        {% for media_name in gallery_list %}
-            {% if media_name and media_name.strip() != '' %}
-                {% if '.mp4' in media_name.lower() or '.mov' in media_name.lower() or '.webm' in media_name.lower() %}
-                <div style="position: relative; width: 70px; height: 70px; cursor: pointer; border: 1px solid #555; border-radius: 5px; overflow: hidden;"
-                     data-src="{{ url_for('static', filename='uploads/' + media_name.strip()) }}"
-                     onclick="changeMainMedia(this.getAttribute('data-src'), true)">
-                    <video src="{{ url_for('static', filename='uploads/' + media_name.strip()) }}" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;"></video>
-                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.6); color: white; border-radius: 50%; padding: 2px 6px; font-size: 10px;">▶</div>
+        <!-- LEFT COLUMN: SWIPEABLE MEDIA GALLERY -->
+        <div class="pro-media-column">
+            <div class="slider-wrapper">
+                <!-- Left/Right Arrows -->
+                <button class="slider-btn prev-btn" onclick="slideMedia(-1)">&#10094;</button>
+                <button class="slider-btn next-btn" onclick="slideMedia(1)">&#10095;</button>
+                
+                <!-- Swipeable Track -->
+                <div class="slider-track" id="mediaSlider">
+                    <!-- Main Image -->
+                    <div class="slide-item">
+                        <img src="{{ url_for('static', filename='uploads/' + product.main_image) }}" alt="Main Image">
+                    </div>
+                    
+                    <!-- Gallery Images/Videos -->
+                    {% if product.gallery_images %}
+                        {% set gallery_list = product.gallery_images.split(',') %}
+                        {% for media_name in gallery_list %}
+                            {% if media_name and media_name.strip() != '' %}
+                                <div class="slide-item">
+                                    {% if '.mp4' in media_name.lower() or '.mov' in media_name.lower() or '.webm' in media_name.lower() %}
+                                        <video src="{{ url_for('static', filename='uploads/' + media_name.strip()) }}" controls></video>
+                                    {% else %}
+                                        <img src="{{ url_for('static', filename='uploads/' + media_name.strip()) }}" alt="Gallery Image">
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% endif %}
                 </div>
-                {% else %}
-                <img src="{{ url_for('static', filename='uploads/' + media_name.strip()) }}"
-                     data-src="{{ url_for('static', filename='uploads/' + media_name.strip()) }}"
-                     style="width: 70px; height: 70px; object-fit: cover; border: 1px solid #555; border-radius: 5px; cursor: pointer;"
-                     onclick="changeMainMedia(this.getAttribute('data-src'), false)">
+            </div>
+
+            <!-- Thumbnails (VS CODE FRIENDLY FIX) -->
+            <div class="thumbnail-row">
+                <img src="{{ url_for('static', filename='uploads/' + product.main_image) }}" class="thumb-img active-thumb" onclick="goToSlide(0, this)">
+                
+                {% if product.gallery_images %}
+                    {% set gallery_list = product.gallery_images.split(',') %}
+                    {% for media_name in gallery_list %}
+                        {% if media_name and media_name.strip() != '' %}
+                            {% if '.mp4' in media_name.lower() or '.mov' in media_name.lower() or '.webm' in media_name.lower() %}
+                                <div class="video-thumb" data-index="{{ loop.index }}" onclick="goToSlide(this.getAttribute('data-index'), this)">
+                                    <video src="{{ url_for('static', filename='uploads/' + media_name.strip()) }}"></video>
+                                    <span class="play-icon">▶</span>
+                                </div>
+                            {% else %}
+                                <img src="{{ url_for('static', filename='uploads/' + media_name.strip()) }}" class="thumb-img" data-index="{{ loop.index }}" onclick="goToSlide(this.getAttribute('data-index'), this)">
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
                 {% endif %}
-            {% endif %}
-        {% endfor %}
+            </div>
+            <p style="text-align: center; color: #888; font-size: 12px; margin-top: 10px;">👈 Swipe on image to see more 👉</p>
+        </div>
+        
+        <!-- RIGHT COLUMN: PRODUCT INFO -->
+        <div class="pro-info-column">
+            <h4 class="detail-brand">{{ product.brand }}</h4>
+            <h1 class="detail-name">{{ product.name }}</h1>
+            
+            <div class="detail-badge">
+                <span class="category-badge">{{ product.category }}</span>
+                {% if product.stock_badge %}
+                <span class="stock-badge" style="position: static;">{{ product.stock_badge }}</span>
+                {% endif %}
+            </div>
+            
+            <div class="detail-divider"></div>
+            
+            <h2 class="detail-price">Rs {{ product.price }}</h2>
+            <p class="detail-tax-info">Inclusive of all taxes. Premium Quality Guaranteed.</p>
+            
+            <a href="https://wa.me/{{ wa_number }}?text={{ wa_msg }}" class="btn btn-wa order-btn" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 10px;">
+                    <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.964 9.964 0 001.333 4.993L2 22l5.233-1.337a10.024 10.024 0 004.779 1.216h.004c5.502 0 9.985-4.48 9.985-9.984C21.999 6.4 17.516 2 12.012 2zm0 16.972c-1.571 0-3.111-.422-4.457-1.22l-.32-.189-3.313.846.883-3.213-.207-.332a8.31 8.31 0 01-1.272-4.417c0-4.582 3.731-8.312 8.316-8.312 4.584 0 8.314 3.73 8.314 8.312 0 4.584-3.73 8.315-8.314 8.315zm4.567-6.236c-.25-.125-1.485-.733-1.716-.817-.23-.083-.398-.125-.566.125-.167.25-.65 1.042-.797 1.25-.147.208-.293.234-.543.109-.25-.125-1.058-.39-2.018-1.25-.747-.67-1.25-1.498-1.398-1.748-.147-.25-.015-.386.11-.51.112-.113.25-.292.375-.438.125-.146.167-.25.25-.417.083-.166.042-.312-.021-.437-.062-.125-.566-1.365-.774-1.87-.203-.493-.41-.426-.566-.433-.146-.008-.313-.008-.48-.008-.166 0-.437.062-.666.312-.23.25-.875.854-.875 2.083s.896 2.417 1.021 2.583c.125.167 1.761 2.688 4.264 3.771.597.258 1.063.413 1.426.529.598.191 1.144.164 1.572.1.48-.073 1.485-.607 1.693-1.194.208-.588.208-1.092.146-1.194-.062-.104-.23-.167-.48-.292z"/>
+                </svg>
+                Chat & Order on WhatsApp
+            </a>
+            
+            <div class="pro-features">
+                <p>✔️ Free Premium Packaging</p>
+                <p>✔️ Live Image / Video on WhatsApp</p>
+                <p>✔️ Trusted by Customers</p>
+            </div>
+        </div>
     </div>
-    <p style="font-size: 12px; color: #aaa; text-align: center; margin-top: 0;">* Click on photos/videos to view</p>
-    {% endif %}
     
-    <h2 style="color: var(--gold); margin-top: 20px;">{{ product.brand }} - {{ product.name }}</h2>
-    <p>Category: {{ product.category }}</p>
-    <h3 style="color: var(--gold); font-size: 24px;">Price: Rs {{ product.price }}</h3>
-    <br>
-    <a href="https://wa.me/{{ wa_number }}?text={{ wa_msg }}" class="btn btn-wa" target="_blank" style="display: block; padding: 15px; font-size: 18px;">
-        Order on WhatsApp
-    </a>
+    <!-- =========================================
+         SIMILAR MASTERPIECES (LIST VIEW)
+         ========================================= -->
+    {% if related_products %}
+    <div class="related-section">
+        <h2 class="showcase-header" style="font-size: 1.8rem; margin-bottom: 30px;">Similar Masterpieces</h2>
+        <div class="related-list-container">
+            {% for rel_prod in related_products %}
+            <a href="/product/{{ rel_prod.id }}" class="related-list-item">
+                <img src="{{ url_for('static', filename='uploads/' + rel_prod.main_image) }}" class="related-list-img" loading="lazy">
+                
+                <div class="related-list-info">
+                    <span class="related-list-brand">{{ rel_prod.brand }}</span>
+                    <span class="related-list-name">{{ rel_prod.name }}</span>
+                </div>
+                
+                <div class="related-list-price">Rs {{ rel_prod.price }}</div>
+                
+                <div class="related-list-arrow">➔</div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
 </div>
 
+<!-- SCRIPTS FOR SLIDER AND THUMBNAILS -->
 <script>
-function changeMainMedia(src, isVideo) {
-    var imgTag = document.getElementById('mainDisplayImage');
-    var vidTag = document.getElementById('mainDisplayVideo');
-    if (isVideo) {
-        imgTag.style.display = 'none';
-        vidTag.style.display = 'block';
-        vidTag.src = src;
-        vidTag.play();
-    } else {
-        vidTag.style.display = 'none';
-        vidTag.pause();
-        imgTag.style.display = 'block';
-        imgTag.src = src;
+    const slider = document.getElementById('mediaSlider');
+    
+    // Function for arrows
+    function slideMedia(direction) {
+        const scrollAmount = slider.clientWidth;
+        slider.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
     }
-}
+
+    // Function for thumbnail clicks
+    function goToSlide(index, thumbElement) {
+        const scrollAmount = slider.clientWidth;
+        slider.scrollTo({ left: index * scrollAmount, behavior: 'smooth' });
+        
+        // Update active thumbnail border
+        document.querySelectorAll('.thumb-img, .video-thumb').forEach(el => el.classList.remove('active-thumb'));
+        thumbElement.classList.add('active-thumb');
+    }
+
+    // Automatically highlight correct thumbnail when swiping
+    slider.addEventListener('scroll', () => {
+        const index = Math.round(slider.scrollLeft / slider.clientWidth);
+        const thumbs = document.querySelectorAll('.thumb-img, .video-thumb');
+        thumbs.forEach(el => el.classList.remove('active-thumb'));
+        if(thumbs[index]) {
+            thumbs[index].classList.add('active-thumb');
+        }
+    });
 </script>
 {% endblock %}
