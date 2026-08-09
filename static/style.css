@@ -360,7 +360,6 @@ nav a:hover { color: var(--gold); }
 .edit-btn:hover { background: var(--wa-green); color: #fff; }
 .delete-btn { background: rgba(255, 68, 68, 0.1); color: var(--danger); border: 1px solid var(--danger); }
 .delete-btn:hover { background: var(--danger); color: #fff; }
-
 /* =========================================
    CINEMATIC SPOTLIGHT SHOWCASE (KEN BURNS EFFECT)
    ========================================= */
@@ -370,7 +369,6 @@ nav a:hover { color: var(--gold); }
     padding: 20px 0;
     overflow: hidden;
 }
-
 .showcase-header {
     text-align: center;
     color: var(--gold);
@@ -379,7 +377,6 @@ nav a:hover { color: var(--gold); }
     margin-bottom: 20px;
     letter-spacing: 2px;
 }
-
 .reel-container {
     display: flex;
     gap: 20px;
@@ -389,7 +386,6 @@ nav a:hover { color: var(--gold); }
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
 }
-
 /* Hide scrollbar for a cleaner look */
 .reel-container::-webkit-scrollbar {
     display: none;
@@ -398,7 +394,6 @@ nav a:hover { color: var(--gold); }
     -ms-overflow-style: none;  /* IE and Edge */
     scrollbar-width: none;  /* Firefox */
 }
-
 .reel-card {
     min-width: 280px;
     max-width: 280px;
@@ -412,7 +407,6 @@ nav a:hover { color: var(--gold); }
     flex-shrink: 0;
     cursor: pointer;
 }
-
 /* The image inside the reel card */
 .reel-img {
     width: 100%;
@@ -423,7 +417,6 @@ nav a:hover { color: var(--gold); }
     /* Apply the Ken Burns animation */
     animation: kenBurns 15s infinite alternate ease-in-out;
 }
-
 /* Overlay gradient at the bottom */
 .reel-overlay {
     position: absolute;
@@ -439,7 +432,6 @@ nav a:hover { color: var(--gold); }
     box-sizing: border-box;
     pointer-events: none; /* Let clicks pass through */
 }
-
 .reel-brand {
     color: var(--gold);
     font-size: 12px;
@@ -447,14 +439,12 @@ nav a:hover { color: var(--gold); }
     letter-spacing: 2px;
     margin: 0 0 5px 0;
 }
-
 .reel-name {
     color: #fff;
     font-family: 'Playfair Display', serif;
     font-size: 18px;
     margin: 0 0 15px 0;
 }
-
 .reel-btn {
     background: rgba(229, 228, 226, 0.2);
     border: 1px solid var(--gold);
@@ -469,19 +459,143 @@ nav a:hover { color: var(--gold); }
     text-align: center;
     width: fit-content;
 }
-
 .reel-card:hover .reel-btn {
     background: var(--gold);
     color: var(--bg-dark);
 }
-
 .reel-card:hover .reel-img {
     opacity: 1;
 }
-
 /* The Magic Animation */
 @keyframes kenBurns {
     0% { transform: scale(1) translate(0, 0); }
     50% { transform: scale(1.15) translate(-2%, 2%); }
     100% { transform: scale(1.25) translate(2%, -2%); }
+}
+
+/* =========================================
+   PREMIUM ADMIN GALLERY GRID (NEW LAYOUT)
+   ========================================= */
+.admin-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 10px 0;
+}
+
+.admin-product-card {
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.admin-product-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.admin-card-img-container {
+    width: 100%;
+    height: 200px;
+    background: #000;
+    position: relative;
+}
+
+.admin-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+}
+
+/* The Hover Overlay for Actions */
+.admin-card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(3px);
+}
+
+.admin-product-card:hover .admin-card-overlay {
+    opacity: 1;
+}
+
+.admin-card-info {
+    padding: 15px;
+    text-align: center;
+}
+
+.admin-card-brand {
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 5px 0;
+}
+
+.admin-card-name {
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    margin: 0 0 10px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-card-price {
+    color: var(--wa-green);
+    font-weight: bold;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Action Buttons Inside Overlay */
+.admin-action-btn {
+    padding: 8px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    width: 70%;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.admin-edit-btn {
+    background: rgba(229, 228, 226, 0.1);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+.admin-edit-btn:hover {
+    background: var(--gold);
+    color: var(--bg-dark);
+}
+
+.admin-delete-btn {
+    background: rgba(255, 68, 68, 0.1);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+.admin-delete-btn:hover {
+    background: var(--danger);
+    color: #fff;
 }

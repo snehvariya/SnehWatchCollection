@@ -19,7 +19,6 @@
 <!-- =========================================
      2. BUSINESS ANALYTICS DASHBOARD (HIDDEN BY DEFAULT)
      ========================================= -->
-<!-- Notice the 'display: none;' added here -->
 <div class="admin-card" id="analyticsSection" style="padding-bottom: 10px; display: none;">
     <!-- Stat Cards -->
     <div style="display: flex; gap: 20px; margin-bottom: 30px; flex-wrap: wrap;">
@@ -89,7 +88,7 @@
 </script>
 
 <!-- =========================================
-     3. PROFESSIONAL ADD PRODUCT FORM
+     3. PROFESSIONAL ADD PRODUCT FORM (CLEAN)
      ========================================= -->
 <div class="admin-card">
     <h3 style="color: var(--gold); margin-top: 0; border-bottom: 1px solid #333; padding-bottom: 10px;">➕ Add New Product</h3>
@@ -173,44 +172,39 @@
 </script>
 
 <!-- =========================================
-     5. PROFESSIONAL PRODUCT TABLE
+     5. PREMIUM GALLERY GRID 
      ========================================= -->
 <div class="admin-card">
     <h3 style="color: var(--gold); margin-top: 0; border-bottom: 1px solid #333; padding-bottom: 10px;">📦 Inventory Management</h3>
     
-    <div class="table-responsive">
-        <table class="admin-table">
-            <thead>
-                <tr>
-                    <th>Image</th>
-                    <th>Brand</th>
-                    <th>Model Name</th>
-                    <th>Category</th>
-                    <th>Price</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody id="inventoryTableBody">
-                {% for product in products %}
-                <tr class="product-row" data-brand="{{ product.brand }}">
-                    <td><img src="{{ url_for('static', filename='uploads/' + product.main_image) }}" class="table-img"></td>
-                    <td style="font-weight: bold; color: var(--text-main);">{{ product.brand }}</td>
-                    <td>{{ product.name }}</td>
-                    <td><span class="category-badge">{{ product.category }}</span></td>
-                    <td style="color: var(--wa-green); font-weight: bold;">Rs {{ product.price }}</td>
-                    <td>
-                        <a href="/admin/edit/{{ product.id }}" class="action-btn edit-btn">Edit</a>
-                        <a href="/admin/delete/{{ product.id }}" class="action-btn delete-btn" onclick="return confirm('Are you sure you want to delete this product?');">Delete</a>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+    <div class="admin-gallery-grid" id="inventoryGrid">
+        {% for product in products %}
+        <div class="admin-product-card product-row" data-brand="{{ product.brand }}">
+            <div class="admin-card-img-container">
+                <img src="{{ url_for('static', filename='uploads/' + product.main_image) }}" class="admin-card-img" loading="lazy">
+                
+                <!-- Smart Hover Overlay for Actions -->
+                <div class="admin-card-overlay">
+                    <a href="/admin/edit/{{ product.id }}" class="admin-action-btn admin-edit-btn">✏️ Edit</a>
+                    <a href="/admin/delete/{{ product.id }}" class="admin-action-btn admin-delete-btn" onclick="return confirm('Delete {{ product.brand }} {{ product.name }}?');">🗑️ Delete</a>
+                </div>
+            </div>
+            
+            <div class="admin-card-info">
+                <h4 class="admin-card-brand">{{ product.brand }}</h4>
+                <h3 class="admin-card-name">{{ product.name }}</h3>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                    <span class="category-badge">{{ product.category }}</span>
+                    <p class="admin-card-price">Rs {{ product.price }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
     </div>
 </div>
 
 <script>
-    // Preview Scripts
+    // Preview Scripts for Add Product Form
     document.getElementById('main_image_input').addEventListener('change', function(event) {
         var previewContainer = document.getElementById('main_preview');
         previewContainer.innerHTML = ''; 
