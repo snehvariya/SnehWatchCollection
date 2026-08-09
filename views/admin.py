@@ -81,8 +81,8 @@ def dashboard():
     ladies_count = Product.query.filter_by(category='Ladies').count()
     sun_count = Product.query.filter_by(category='Sunglasses').count()
     
-    # Extract unique brands for the quick filter
-    unique_brands = sorted(list(set([p.brand for p in products])))
+    # Extract unique brands cleanly (No duplicates, title case)
+    unique_brands = sorted(list(set([p.brand.strip().title() for p in products if p.brand])))
     
     return render_template('admin_dashboard.html', 
                            products=products, 

@@ -10,7 +10,7 @@
     <h2 style="color: var(--gold); margin: 0; font-family: 'Playfair Display', serif; font-size: 2.2rem; letter-spacing: 2px;">Admin Control Panel</h2>
     <p style="color: var(--text-muted); margin-top: 8px; font-size: 1.1rem;">Manage your premium collection & business analytics</p>
     
-    <!-- NEW: TOGGLE BUTTON FOR ANALYTICS -->
+    <!-- TOGGLE BUTTON FOR ANALYTICS -->
     <button id="toggleAnalyticsBtn" onclick="toggleAnalytics()" class="btn btn-outline" style="margin-top: 20px; font-size: 14px; padding: 10px 20px;">
         📊 Show Analytics Dashboard
     </button>
@@ -88,7 +88,7 @@
 </script>
 
 <!-- =========================================
-     3. PROFESSIONAL ADD PRODUCT FORM (CLEAN)
+     3. PROFESSIONAL ADD PRODUCT FORM
      ========================================= -->
 <div class="admin-card">
     <h3 style="color: var(--gold); margin-top: 0; border-bottom: 1px solid #333; padding-bottom: 10px;">➕ Add New Product</h3>
@@ -137,32 +137,27 @@
 </div>
 
 <!-- =========================================
-     4. QUICK BRAND FILTER
+     4. QUICK BRAND FILTER (DROPDOWN SELECT)
      ========================================= -->
-<div class="admin-card" style="padding-bottom: 15px;">
+<div class="admin-card" style="padding-bottom: 20px;">
     <h3 style="color: var(--gold); margin-top: 0; margin-bottom: 15px;">🏷️ Quick Brand Filter</h3>
-    <div style="display: flex; gap: 10px; flex-wrap: wrap;" id="brandFilterContainer">
-        <button class="btn btn-outline filter-btn active-filter" onclick="filterTable('All')" style="padding: 5px 15px;">🟢 All</button>
-        {% for brand in unique_brands %}
-        <button class="btn btn-outline filter-btn" onclick="filterTable('{{ brand }}')" style="padding: 5px 15px;">🔘 {{ brand }}</button>
-        {% endfor %}
+    
+    <div style="max-width: 350px;">
+        <select id="brandSelectFilter" class="admin-input" onchange="filterTableByDropdown(this.value)">
+            <option value="All">🟢 All Brands (Default)</option>
+            {% for brand in unique_brands %}
+            <option value="{{ brand }}">🔘 {{ brand }}</option>
+            {% endfor %}
+        </select>
     </div>
 </div>
 
-<style>
-    .active-filter { background: var(--gold); color: var(--bg-dark); }
-</style>
-
 <script>
-    function filterTable(brand) {
-        let buttons = document.querySelectorAll('.filter-btn');
-        buttons.forEach(btn => btn.classList.remove('active-filter'));
-        event.target.classList.add('active-filter');
-
+    function filterTableByDropdown(brand) {
         let rows = document.querySelectorAll('.product-row');
         rows.forEach(row => {
-            let rowBrand = row.getAttribute('data-brand');
-            if (brand === 'All' || rowBrand === brand) {
+            let rowBrand = row.getAttribute('data-brand').trim().toLowerCase();
+            if (brand === 'All' || rowBrand === brand.toLowerCase()) {
                 row.style.display = '';
             } else {
                 row.style.display = 'none';
