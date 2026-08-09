@@ -20,6 +20,29 @@
     <p class="hero-subtitle">Discover the perfect masterpiece for this exact moment.</p>
 </div>
 
+<!-- =========================================
+     NEW: CINEMATIC SPOTLIGHT SHOWCASE 
+     ========================================= -->
+<div class="cinematic-showcase">
+    <h2 class="showcase-header">Premium Spotlights</h2>
+    <div class="reel-container">
+        {% for reel in featured_reels %}
+        <!-- Clicking the card takes you to the product details -->
+        <div class="reel-card" onclick="window.location.href='/product/{{ reel.id }}'">
+            <!-- CSS Animation applied to this image -->
+            <img src="{{ url_for('static', filename='uploads/' + reel.main_image) }}" class="reel-img" loading="lazy">
+            
+            <div class="reel-overlay">
+                <h4 class="reel-brand">{{ reel.brand }}</h4>
+                <h3 class="reel-name">{{ reel.name }}</h3>
+                <span class="reel-btn">View Masterpiece</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+<!-- ========================================= -->
+
 <!-- MODERN FILTER TOOLBAR -->
 <div class="filter-toolbar">
     <div class="filter-row">
@@ -39,7 +62,7 @@
             <button type="submit" class="btn btn-outline">Apply</button>
         </form>
     </div>
-
+    
     <!-- SMART DESCRIBE HIDDEN BOX (100% VS CODE FRIENDLY) -->
     {% if request.args.get('describe') %}
     <div id="describeBox" style="display: block; margin-bottom: 15px; padding-top: 15px; border-top: 1px dashed #333;">
@@ -51,7 +74,7 @@
             <button type="submit" class="btn">✨ Smart Find</button>
         </form>
     </div>
-
+    
     <div class="category-tabs">
         <a href="/?category=Mens" class="cat-link {% if request.args.get('category') == 'Mens' %}active{% endif %}">Mens</a>
         <a href="/?category=Ladies" class="cat-link {% if request.args.get('category') == 'Ladies' %}active{% endif %}">Ladies</a>

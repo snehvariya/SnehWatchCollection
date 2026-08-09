@@ -1,6 +1,7 @@
 from flask import Blueprint, render_template, request
 from models import Product
 from sqlalchemy import or_
+from sqlalchemy.sql import func
 
 shop_bp = Blueprint('shop', __name__)
 
@@ -25,7 +26,6 @@ def index():
     # 3. SMART SEARCH (Describe feature)
     if describe_query:
         search_term = f'%{describe_query}%'
-        # Yeh Name, Brand aur Category teeno mein search karega
         products = products.filter(or_(
             Product.name.ilike(search_term),
             Product.brand.ilike(search_term),
@@ -45,7 +45,11 @@ def index():
         products = products.order_by(Product.id.desc())
         
     trending_products = products.all()
-    return render_template('index.html', products=trending_products, max_price=max_price or 5000, current_sort=sort_by)
+    
+    # NEW: Fetch 5 random products for the Cinematic Showcase
+    featured_reels = Product.query.order_by(func.random()).limit(5).all()
+
+    return render_template('index.html', products=trending_products, max_price=max_price or 5000, current_sort=sort_by, featured_reels=featured_reels)
 
 @shop_bp.route('/product/<int:id>')
 def product_detail(id):
