@@ -3,9 +3,7 @@ from werkzeug.utils import secure_filename
 from models import db, Product
 import os
 from PIL import Image  # Ensure Pillow is installed: pip install Pillow
-
 admin_bp = Blueprint('admin', __name__)
-
 # --- SMART COMPRESSION FUNCTION ---
 def process_and_save_file(file_obj, upload_folder, filename):
     ext = filename.rsplit('.', 1)[1].lower() if '.' in filename else ''
@@ -30,7 +28,6 @@ def process_and_save_file(file_obj, upload_folder, filename):
         except Exception:
             # Agar koi error aaye toh normal save karo
             file_obj.save(filepath)
-
 # ----------------------------------
 @admin_bp.route('/dashboard', methods=['GET', 'POST'])
 def dashboard():
@@ -71,7 +68,7 @@ def dashboard():
         
     products = Product.query.order_by(Product.id.desc()).all()
     
-    # --- NEW: Dashboard Analytics Data ---
+    # --- Dashboard Analytics Data ---
     total_products = Product.query.count()
     total_value = sum([p.price for p in products]) if products else 0
     from models import User # Import User temporarily here
@@ -80,6 +77,8 @@ def dashboard():
     mens_count = Product.query.filter_by(category='Mens').count()
     ladies_count = Product.query.filter_by(category='Ladies').count()
     sun_count = Product.query.filter_by(category='Sunglasses').count()
+    couple_count = Product.query.filter_by(category='Couple Watch').count()
+    bag_count = Product.query.filter_by(category='Ladies Bag').count()
     
     # Extract unique brands cleanly (No duplicates, title case)
     unique_brands = sorted(list(set([p.brand.strip().title() for p in products if p.brand])))
@@ -89,9 +88,8 @@ def dashboard():
                            total_products=total_products,
                            total_value=total_value,
                            total_users=total_users,
-                           cat_data=[mens_count, ladies_count, sun_count],
+                           cat_data=[mens_count, ladies_count, sun_count, couple_count, bag_count],
                            unique_brands=unique_brands)
-
 @admin_bp.route('/delete/<int:id>')
 def delete_product(id):
     if not session.get('admin_logged_in'): 
@@ -100,7 +98,6 @@ def delete_product(id):
     db.session.delete(product)
     db.session.commit()
     return redirect(url_for('admin.dashboard'))
-
 @admin_bp.route('/edit/<int:id>', methods=['GET', 'POST'])
 def edit_product(id):
     if not session.get('admin_logged_in'):

@@ -19,7 +19,6 @@
     </div>
     <p class="hero-subtitle">Discover the perfect masterpiece for this exact moment.</p>
 </div>
-
 <!-- =========================================
      NEW: CINEMATIC SPOTLIGHT SHOWCASE 
      ========================================= -->
@@ -42,7 +41,6 @@
     </div>
 </div>
 <!-- ========================================= -->
-
 <!-- MODERN FILTER TOOLBAR -->
 <div class="filter-toolbar">
     <div class="filter-row">
@@ -79,7 +77,9 @@
         <a href="/?category=Mens" class="cat-link {% if request.args.get('category') == 'Mens' %}active{% endif %}">Mens</a>
         <a href="/?category=Ladies" class="cat-link {% if request.args.get('category') == 'Ladies' %}active{% endif %}">Ladies</a>
         <a href="/?category=Sunglasses" class="cat-link {% if request.args.get('category') == 'Sunglasses' %}active{% endif %}">Sunglasses</a>
-        <a href="/" class="cat-link">All</a> 
+        <a href="/?category=Couple+Watch" class="cat-link {% if request.args.get('category') == 'Couple Watch' %}active{% endif %}">Couple Watch</a>
+        <a href="/?category=Ladies+Bag" class="cat-link {% if request.args.get('category') == 'Ladies Bag' %}active{% endif %}">Ladies Bag</a>
+        <a href="/" class="cat-link {% if not request.args.get('category') %}active{% endif %}">All</a> 
         
         <form action="/" method="GET" class="sort-form">
             {% if request.args.get('category') %}<input type="hidden" name="category" value="{{ request.args.get('category') }}">{% endif %}
@@ -94,7 +94,6 @@
         </form>
     </div>
 </div>
-
 <!-- PRODUCT GRID -->
 <div class="product-grid">
     {% for product in products %}
@@ -120,8 +119,7 @@
     </div>
     {% endfor %}
 </div>
-
-<!-- SCRIPT FOR TOGGLING DESCRIBE BOX -->
+<!-- SCRIPTS FOR SCROLL SAVING & TOGGLE -->
 <script>
     function toggleDescribeBox() {
         var box = document.getElementById('describeBox');
@@ -131,5 +129,21 @@
             box.style.display = 'none';
         }
     }
+
+    // Page load hone par purani scroll position wapas laane ke liye
+    document.addEventListener("DOMContentLoaded", function() {
+        const scrollPosition = sessionStorage.getItem('scrollPosition');
+        if (scrollPosition) {
+            window.scrollTo(0, parseInt(scrollPosition));
+            sessionStorage.removeItem('scrollPosition');
+        }
+    });
+
+    // Category click karne par current scroll position save karne ke liye
+    document.querySelectorAll('.cat-link').forEach(link => {
+        link.addEventListener('click', function() {
+            sessionStorage.setItem('scrollPosition', window.scrollY);
+        });
+    });
 </script>
 {% endblock %}

@@ -2,7 +2,6 @@
 {% block content %}
 <!-- Include Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 <!-- =========================================
      1. ADMIN CONTROL PANEL (HEADER & BUTTON)
      ========================================= -->
@@ -15,7 +14,6 @@
         📊 Show Analytics Dashboard
     </button>
 </div>
-
 <!-- =========================================
      2. BUSINESS ANALYTICS DASHBOARD (HIDDEN BY DEFAULT)
      ========================================= -->
@@ -35,19 +33,16 @@
             <h3 style="margin: 10px 0 0 0; color: #fff; font-size: 28px;">👥 {{ total_users }}</h3>
         </div>
     </div>
-
     <!-- Chart Section -->
     <h3 style="color: var(--gold); margin-top: 0; border-bottom: 1px solid #333; padding-bottom: 10px;">📊 Category Trends</h3>
     <div style="width: 100%; max-width: 300px; margin: 20px auto;">
         <canvas id="categoryChart"></canvas>
     </div>
 </div>
-
 <!-- VS CODE FRIENDLY DATA TRANSFER -->
 <script id="catDataJSON" type="application/json">
     {{ cat_data|tojson }}
 </script>
-
 <script>
     // JS for Toggle Button
     function toggleAnalytics() {
@@ -62,19 +57,17 @@
             btn.innerHTML = '📊 Show Analytics Dashboard';
         }
     }
-
     // Initialize Chart.js Doughnut Chart Safely
     const rawData = document.getElementById('catDataJSON').textContent;
     const parsedData = JSON.parse(rawData);
-
     const ctx = document.getElementById('categoryChart').getContext('2d');
     const catChart = new Chart(ctx, {
         type: 'doughnut',
         data: {
-            labels: ['Mens', 'Ladies', 'Sunglasses'],
+            labels: ['Mens', 'Ladies', 'Sunglasses', 'Couple Watch', 'Ladies Bag'],
             datasets: [{
                 data: parsedData,
-                backgroundColor: ['#E5E4E2', '#a0a0a0', '#333333'],
+                backgroundColor: ['#E5E4E2', '#a0a0a0', '#555555', '#d4af37', '#888888'],
                 borderColor: '#1a1a1a',
                 borderWidth: 2
             }]
@@ -86,7 +79,6 @@
         }
     });
 </script>
-
 <!-- =========================================
      3. PROFESSIONAL ADD PRODUCT FORM
      ========================================= -->
@@ -109,6 +101,8 @@
                     <option value="Mens">Mens Watch</option>
                     <option value="Ladies">Ladies Watch</option>
                     <option value="Sunglasses">Sunglasses</option>
+                    <option value="Couple Watch">Couple Watch</option>
+                    <option value="Ladies Bag">Ladies Bag</option>
                 </select>
             </div>
             <div class="form-group">
@@ -135,7 +129,6 @@
         <button type="submit" class="btn btn-full admin-submit-btn">Upload Product</button>
     </form>
 </div>
-
 <!-- =========================================
      4. QUICK BRAND FILTER (DROPDOWN SELECT)
      ========================================= -->
@@ -151,7 +144,6 @@
         </select>
     </div>
 </div>
-
 <script>
     function filterTableByDropdown(brand) {
         let rows = document.querySelectorAll('.product-row');
@@ -165,7 +157,6 @@
         });
     }
 </script>
-
 <!-- =========================================
      5. PREMIUM GALLERY GRID 
      ========================================= -->
@@ -197,7 +188,6 @@
         {% endfor %}
     </div>
 </div>
-
 <script>
     // Preview Scripts for Add Product Form
     document.getElementById('main_image_input').addEventListener('change', function(event) {
