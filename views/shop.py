@@ -48,7 +48,6 @@ def index():
     
     # NEW: Fetch 5 random products for the Cinematic Showcase
     featured_reels = Product.query.order_by(func.random()).limit(5).all()
-
     return render_template('index.html', products=trending_products, max_price=max_price or 5000, current_sort=sort_by, featured_reels=featured_reels)
 
 @shop_bp.route('/product/<int:id>')
@@ -56,11 +55,13 @@ def product_detail(id):
     product = Product.query.get_or_404(id)
     wa_number = "918320124739"
     
-    domain = "https://nehvariya14.pythonanywhere.com"
+    domain = "[https://nehvariya14.pythonanywhere.com](https://nehvariya14.pythonanywhere.com)"
     img_url = f"{domain}/static/uploads/{product.main_image}"
     
     item_type = "sunglass" if product.category == 'Sunglasses' else "watch"
-    wa_msg = f"Hi Sneh, I want this {item_type} ({product.brand} {product.name}). Price: Rs {product.price}. Photo: {img_url}"
+    
+    # Clean WhatsApp message format to ensure the image link opens directly without errors
+    wa_msg = f"Hi Sneh, I want this {item_type} *{product.brand} {product.name}*. Price: *Rs {product.price}*. Photo link: {img_url}"
     
     # NEW: Fetch Related Products (Same category, excluding current product)
     related_products = Product.query.filter(
@@ -74,3 +75,4 @@ def product_detail(id):
 @shop_bp.route('/about')
 def about():
     return render_template('about.html')
+"[cite: 5]"
