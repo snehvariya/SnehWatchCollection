@@ -55,7 +55,7 @@ def product_detail(id):
     product = Product.query.get_or_404(id)
     wa_number = "918320124739"
     
-    domain = "[https://nehvariya14.pythonanywhere.com](https://nehvariya14.pythonanywhere.com)"
+    domain = "https://nehvariya14.pythonanywhere.com"
     img_url = f"{domain}/static/uploads/{product.main_image}"
     
     item_type = "sunglass" if product.category == 'Sunglasses' else "watch"
@@ -76,3 +76,4 @@ def product_detail(id):
 def about():
     return render_template('about.html')
 "[cite: 5]"
+
