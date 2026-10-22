@@ -1,23 +1,23 @@
 {% extends "layout.html" %}
 {% block content %}
-<div style="max-width: 400px; margin: 50px auto; background-color: var(--card); padding: 30px; border-radius: 8px; border: 1px solid var(--gold);">
-    <h2 style="color: var(--gold); text-align: center;">Create Account</h2>
+<div style="max-width: 400px; margin: 50px auto; background-color: var(--surface-dark); padding: 30px; border-radius: 12px; border: 1px solid #222; box-shadow: 0 10px 30px rgba(0,0,0,0.6);">
+    <h2 style="color: var(--gold); text-align: center; font-family: 'Playfair Display', serif; margin-bottom: 20px;">Create Account</h2>
 
     <form action="/auth/register" method="POST">
-        <label>Mobile Number or Email ID:</label><br>
-        <input type="text" name="contact_id" required style="width: 100%; padding: 10px; margin: 10px 0; background: #333; color: white; border: 1px solid #555; box-sizing: border-box;"><br>
+        <label style="display: block; color: var(--text-muted); font-size: 13px; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;">Mobile Number or Email ID:</label><br>
+        <input type="text" name="contact_id" required style="width: 100%; padding: 12px 15px; margin: 5px 0 15px 0; background: #0f0f0f; color: var(--ivory); border: 1px solid #333; border-radius: 6px; box-sizing: border-box; outline: none;"><br>
 
-        <label>Create Password:</label><br>
-        <input type="password" name="password" required style="width: 100%; padding: 10px; margin: 10px 0; background: #333; color: white; border: 1px solid #555; box-sizing: border-box;"><br>
+        <label style="display: block; color: var(--text-muted); font-size: 13px; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;">Create Password:</label><br>
+        <input type="password" name="password" required style="width: 100%; padding: 12px 15px; margin: 5px 0 15px 0; background: #0f0f0f; color: var(--ivory); border: 1px solid #333; border-radius: 6px; box-sizing: border-box; outline: none;"><br>
 
-        <label>Company Name (Optional):</label><br>
-        <input type="text" name="company_name" style="width: 100%; padding: 10px; margin: 10px 0; background: #333; color: white; border: 1px solid #555; box-sizing: border-box;"><br>
+        <label style="display: block; color: var(--text-muted); font-size: 13px; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;">Company Name (Optional):</label><br>
+        <input type="text" name="company_name" style="width: 100%; padding: 12px 15px; margin: 5px 0 15px 0; background: #0f0f0f; color: var(--ivory); border: 1px solid #333; border-radius: 6px; box-sizing: border-box; outline: none;"><br>
 
-        <label>Delivery Address:</label><br>
-        <textarea name="address" required style="width: 100%; padding: 10px; margin: 10px 0; background: #333; color: white; border: 1px solid #555; box-sizing: border-box;"></textarea><br>
+        <label style="display: block; color: var(--text-muted); font-size: 13px; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;">Delivery Address:</label><br>
+        <textarea name="address" required style="width: 100%; padding: 12px 15px; margin: 5px 0 20px 0; background: #0f0f0f; color: var(--ivory); border: 1px solid #333; border-radius: 6px; box-sizing: border-box; outline: none; height: 80px; resize: vertical;"></textarea><br>
 
-        <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Register Now</button>
+        <button type="submit" class="btn btn-full" style="width: 100%; margin-top: 10px; padding: 12px;">Register Now</button>
     </form>
-    <p style="text-align: center; margin-top: 15px;">Already have an account? <a href="/auth/login" style="color: var(--gold);">Login here</a></p>
+    <p style="text-align: center; margin-top: 20px; color: var(--text-muted);">Already have an account? <a href="/auth/login" style="color: var(--gold); text-decoration: none; font-weight: bold;">Login here</a></p>
 </div>
 {% endblock %}

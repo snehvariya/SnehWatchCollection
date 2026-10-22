@@ -56,7 +56,7 @@
                     {% endfor %}
                 {% endif %}
             </div>
-            <p style="text-align: center; color: #888; font-size: 12px; margin-top: 10px;">👈 Swipe on image to see more 👉</p>
+            <p style="text-align: center; color: var(--text-muted); font-size: 12px; margin-top: 10px;">👈 Swipe on image to see more 👉</p>
         </div>
         
         <!-- RIGHT COLUMN: PRODUCT INFO -->
@@ -65,7 +65,7 @@
             <h1 class="detail-name">{{ product.name }}</h1>
             
             <div class="detail-badge">
-                <span class="category-badge">{{ product.category }}</span>
+                <span style="background: #222; padding: 4px 12px; border-radius: 20px; font-size: 12px; color: var(--gold);">{{ product.category }}</span>
                 {% if product.stock_badge %}
                 <span class="stock-badge" style="position: static;">{{ product.stock_badge }}</span>
                 {% endif %}
@@ -74,7 +74,7 @@
             <div class="detail-divider"></div>
             
             <h2 class="detail-price">Rs {{ product.price }}</h2>
-            <p class="detail-tax-info">Inclusive of all taxes. Premium Quality Guaranteed.</p>
+            <p class="detail-tax-info">Inclusive of all taxes. Ultra Luxury Quality Guaranteed.</p>
             
             <a href="https://wa.me/{{ wa_number }}?text={{ wa_msg }}" class="btn btn-wa order-btn" target="_blank">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 10px;">
@@ -86,7 +86,7 @@
             <div class="pro-features">
                 <p>✔️ Free Premium Packaging</p>
                 <p>✔️ Live Image / Video on WhatsApp</p>
-                <p>✔️ Trusted by Customers</p>
+                <p>✔️ Trusted by Collectors</p>
             </div>
         </div>
     </div>

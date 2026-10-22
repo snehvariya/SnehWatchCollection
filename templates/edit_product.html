@@ -1,16 +1,16 @@
 {% extends "layout.html" %}
 {% block content %}
-<h2 style="color: var(--gold); text-align: center;">Edit Product</h2>
-<div class="card" style="max-width: 600px; margin: auto; text-align: left;">
+<h2 style="color: var(--gold); text-align: center; font-family: 'Playfair Display', serif; margin-bottom: 25px;">Edit Product</h2>
+<div class="admin-card" style="max-width: 600px; margin: auto; text-align: left;">
     <form action="/admin/edit/{{ product.id }}" method="POST" enctype="multipart/form-data">
-        <label style="color: var(--gold);">Brand Name:</label>
-        <input type="text" name="brand" value="{{ product.brand }}" required style="width: 100%; padding:10px; margin-bottom:15px; background:#333; color:white; border:none; box-sizing: border-box;">
+        <label style="display: block; color: var(--text-muted); font-size: 13px; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;">Brand Name:</label>
+        <input type="text" name="brand" value="{{ product.brand }}" required class="admin-input" style="margin-bottom:15px;">
         
-        <label style="color: var(--gold);">Model Name:</label>
-        <input type="text" name="name" value="{{ product.name }}" required style="width: 100%; padding:10px; margin-bottom:15px; background:#333; color:white; border:none; box-sizing: border-box;">
+        <label style="display: block; color: var(--text-muted); font-size: 13px; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;">Model Name:</label>
+        <input type="text" name="name" value="{{ product.name }}" required class="admin-input" style="margin-bottom:15px;">
         
-        <label style="color: var(--gold);">Category:</label>
-        <select name="category" style="width: 100%; padding:10px; margin-bottom:15px; background:#333; color:white; border:none; box-sizing: border-box;">
+        <label style="display: block; color: var(--text-muted); font-size: 13px; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;">Category:</label>
+        <select name="category" class="admin-input" style="margin-bottom:15px;">
             <option value="Mens" {% if product.category == 'Mens' %}selected{% endif %}>Mens Watch</option>
             <option value="Ladies" {% if product.category == 'Ladies' %}selected{% endif %}>Ladies Watch</option>
             <option value="Sunglasses" {% if product.category == 'Sunglasses' %}selected{% endif %}>Sunglasses</option>
@@ -18,19 +18,19 @@
             <option value="Ladies Bag" {% if product.category == 'Ladies Bag' %}selected{% endif %}>Ladies Bag</option>
         </select>
         
-        <label style="color: var(--gold);">Price (Rs):</label>
-        <input type="number" name="price" value="{{ product.price }}" required style="width: 100%; padding:10px; margin-bottom:15px; background:#333; color:white; border:none; box-sizing: border-box;">
+        <label style="display: block; color: var(--text-muted); font-size: 13px; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;">Price (Rs):</label>
+        <input type="number" name="price" value="{{ product.price }}" required class="admin-input" style="margin-bottom:15px;">
         
-        <label style="color: var(--gold);">Badge Tag (e.g. Sold Out):</label>
-        <input type="text" name="stock_badge" value="{{ product.stock_badge or '' }}" style="width: 100%; padding:10px; margin-bottom:15px; background:#333; color:white; border:none; box-sizing: border-box;">
+        <label style="display: block; color: var(--text-muted); font-size: 13px; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;">Badge Tag (e.g. Sold Out):</label>
+        <input type="text" name="stock_badge" value="{{ product.stock_badge or '' }}" class="admin-input" style="margin-bottom:15px;">
         
-        <hr style="border-color: #333; margin: 20px 0;">
-        <label style="color: var(--gold);">Change Main Photo (Optional):</label>
-        <p style="font-size: 12px; color: #aaa; margin-top: 0;">Leave this blank if you want to keep the old photo.</p>
-        <input type="file" name="main_image" style="width: 100%; margin-bottom:20px; color:white;">
+        <hr style="border-color: #222; margin: 20px 0;">
+        <label style="display: block; color: var(--text-muted); font-size: 13px; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;">Change Main Photo (Optional):</label>
+        <p style="font-size: 12px; color: var(--text-muted); margin-top: 0;">Leave this blank if you want to keep the old photo.</p>
+        <input type="file" name="main_image" style="width: 100%; margin-bottom:20px; color: var(--ivory);">
         
-        <button type="submit" class="btn" style="width: 100%;">Save Changes</button>
-        <a href="/admin/dashboard" style="display:block; text-align:center; margin-top:15px; color:#aaa; text-decoration:none;">Cancel / Go Back</a>
+        <button type="submit" class="btn btn-full" style="padding: 12px;">Save Changes</button>
+        <a href="/admin/dashboard" style="display:block; text-align:center; margin-top:15px; color:var(--text-muted); text-decoration:none;">Cancel / Go Back</a>
     </form>
 </div>
 {% endblock %}
