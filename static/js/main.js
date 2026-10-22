@@ -9,7 +9,7 @@ function updateLiveClock() {
     if (!secondHand || !minHand || !hourHand) return;
 
     const now = new Date();
-    
+
     // Smoothness ke liye Milliseconds add kiya
     const ms = now.getMilliseconds();
     const seconds = now.getSeconds();
@@ -17,7 +17,7 @@ function updateLiveClock() {
     const hours = now.getHours();
 
     // Seconds ki degree nikalna (Seconds + Milliseconds)
-    const secondsDegrees = (((seconds + (ms / 1000)) / 60) * 360) + 90; 
+    const secondsDegrees = (((seconds + (ms / 1000)) / 60) * 360) + 90;
     secondHand.style.transform = `translateY(-50%) rotate(${secondsDegrees}deg)`;
 
     // Minutes ki degree nikalna (Minutes + Seconds)
