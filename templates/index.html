@@ -1,36 +1,24 @@
 {% extends "layout.html" %}
 {% block content %}
-<!-- HERO SECTION WITH TRANSPARENT ANALOG CLOCK -->
-<div class="hero-section">
-    <h1 class="hero-title">TIMELESS ELEGANCE</h1>
-    
-    <!-- Round Transparent Wall Clock -->
-    <div class="analog-clock">
-        <div class="clock-mark mark-12"></div>
-        <div class="clock-mark mark-3"></div>
-        <div class="clock-mark mark-6"></div>
-        <div class="clock-mark mark-9"></div>
-        <div class="clock-face">
-            <div class="hand hour-hand" id="hourHand"></div>
-            <div class="hand min-hand" id="minHand"></div>
-            <div class="hand second-hand" id="secHand"></div>
-            <div class="clock-center"></div>
-        </div>
+<!-- LUXURY HERO BANNER SECTION (IMAGE 1 STYLE) -->
+<div class="hero-banner">
+    <div class="hero-content">
+        <h1 class="hero-title-main">ELEVATE YOUR STYLE.</h1>
+        <h2 class="hero-title-sub">SNEH'S COLLECTION.</h2>
+        <a href="#productGrid" class="btn" style="padding: 12px 30px; font-size: 14px; display: inline-block;">SHOP LUXURY</a>
     </div>
-    <p class="hero-subtitle">Discover the perfect masterpiece for this exact moment.</p>
+    <div class="hero-image-side"></div>
 </div>
+
 <!-- =========================================
-     NEW: CINEMATIC SPOTLIGHT SHOWCASE 
+     CINEMATIC SPOTLIGHT SHOWCASE 
      ========================================= -->
 <div class="cinematic-showcase">
     <h2 class="showcase-header">Premium Spotlights</h2>
     <div class="reel-container">
         {% for reel in featured_reels %}
-        <!-- Clicking the card takes you to the product details -->
         <div class="reel-card" onclick="window.location.href='/product/{{ reel.id }}'">
-            <!-- CSS Animation applied to this image -->
             <img src="{{ url_for('static', filename='uploads/' + reel.main_image) }}" class="reel-img" loading="lazy">
-            
             <div class="reel-overlay">
                 <h4 class="reel-brand">{{ reel.brand }}</h4>
                 <h3 class="reel-name">{{ reel.name }}</h3>
@@ -40,20 +28,16 @@
         {% endfor %}
     </div>
 </div>
-<!-- ========================================= -->
+
 <!-- MODERN FILTER TOOLBAR -->
-<div class="filter-toolbar">
+<div class="filter-toolbar" id="productGrid">
     <div class="filter-row">
-        <!-- Search -->
         <form action="/" method="GET" class="search-form" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
             <input type="text" name="search" placeholder="Search brands (e.g. Rolex)" class="search-input" value="{{ request.args.get('search') or '' }}">
             <button type="submit" class="btn btn-outline">Search</button>
-            
-            <!-- SMART DESCRIBE BUTTON -->
             <button type="button" class="btn btn-outline" onclick="toggleDescribeBox()" style="display: flex; align-items: center; gap: 5px;">✨ Describe</button>
         </form>
         
-        <!-- Budget -->
         <form action="/" method="GET" class="budget-form">
             <label>Under Rs <span id="priceValue">{{ max_price }}</span></label>
             <input type="range" name="max_price" min="1000" max="10000" step="500" value="{{ max_price }}" oninput="document.getElementById('priceValue').innerText = this.value">
@@ -61,7 +45,6 @@
         </form>
     </div>
     
-    <!-- SMART DESCRIBE HIDDEN BOX (100% VS CODE FRIENDLY) -->
     {% if request.args.get('describe') %}
     <div id="describeBox" style="display: block; margin-bottom: 15px; padding-top: 15px; border-top: 1px dashed #222;">
     {% else %}
@@ -94,6 +77,7 @@
         </form>
     </div>
 </div>
+
 <!-- PRODUCT GRID -->
 <div class="product-grid">
     {% for product in products %}
@@ -119,18 +103,12 @@
     </div>
     {% endfor %}
 </div>
-<!-- SCRIPTS FOR SCROLL SAVING & TOGGLE -->
+
 <script>
     function toggleDescribeBox() {
         var box = document.getElementById('describeBox');
-        if (box.style.display === 'none' || box.style.display === '') {
-            box.style.display = 'block';
-        } else {
-            box.style.display = 'none';
-        }
+        box.style.display = (box.style.display === 'none' || box.style.display === '') ? 'block' : 'none';
     }
-
-    // Page load hone par purani scroll position wapas laane ke liye
     document.addEventListener("DOMContentLoaded", function() {
         const scrollPosition = sessionStorage.getItem('scrollPosition');
         if (scrollPosition) {
@@ -138,8 +116,6 @@
             sessionStorage.removeItem('scrollPosition');
         }
     });
-
-    // Category click karne par current scroll position save karne ke liye
     document.querySelectorAll('.cat-link').forEach(link => {
         link.addEventListener('click', function() {
             sessionStorage.setItem('scrollPosition', window.scrollY);

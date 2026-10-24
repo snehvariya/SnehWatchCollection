@@ -21,7 +21,6 @@
             <a href="/auth/login" class="highlight-link">Login / Register</a>
             {% endif %}
             
-            <!-- About Us Profile Icon (Gold & Muted Theme Color) -->
             <a href="/about" style="display: flex; align-items: center; color: #999999; transition: transform 0.3s;" title="About Us" onmouseover="this.style.color='#d4af37'; this.style.transform='scale(1.1)';" onmouseout="this.style.color='#999999'; this.style.transform='scale(1)';">
                 <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
@@ -29,11 +28,28 @@
             </a>
         </nav>
     </header>
+    
+    <!-- FLOATING LIVE CLOCK AT BOTTOM-RIGHT -->
+    <div class="floating-clock" title="Live Watch Time">
+        <div class="analog-clock">
+            <div class="clock-mark mark-12"></div>
+            <div class="clock-mark mark-3"></div>
+            <div class="clock-mark mark-6"></div>
+            <div class="clock-mark mark-9"></div>
+            <div class="clock-face">
+                <div class="hand hour-hand" id="floatHourHand"></div>
+                <div class="hand min-hand" id="floatMinHand"></div>
+                <div class="hand second-hand" id="floatSecHand"></div>
+                <div class="clock-center"></div>
+            </div>
+        </div>
+    </div>
+
     <div class="flash-messages">
         {% with messages = get_flashed_messages() %}
         {% if messages %}
             {% for message in messages %}
-            <p>{{ message }}</p>
+            <p style="text-align: center; color: var(--gold); font-weight: bold;">{{ message }}</p>
             {% endfor %}
         {% endif %}
         {% endwith %}
